@@ -51,6 +51,7 @@ All notable changes to the Bluewhale core are documented in this file. The proje
 - The SQLCipher key statement is built in a zeroizing buffer in `core-persistence` instead of two ordinary heap strings, so the key copy does not outlive the `PRAGMA key` call. A test opens and reopens a database whose key contains quotes.
 - `SyncEngine::restore_snapshot` now refuses a ledger that already holds state. Restoring an old snapshot into a populated store would overwrite entities while the monotonic cursor kept its higher sequence, silently skipping the operations in between.
 - The client rejects an operation envelope whose ledger identifier differs from the local ledger before any key use, instead of relying on decryption to fail.
+- `cargo deny` records an ignore for RUSTSEC-2026-0620, a scalar-multiplication bug in `curve25519-dalek`'s AVX-512 backend. The workspace builds the default serial and AVX2 backends, and the advisory states that x25519 multiplication is unaffected; the ignore is removed once a fixed release is published.
 
 ### Changed
 

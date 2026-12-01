@@ -4,6 +4,14 @@ targets = []
 [advisories]
 version = 2
 yanked = "deny"
+# RUSTSEC-2026-0620 affects only curve25519-dalek's AVX-512 backend, which the
+# workspace never builds: the default serial and AVX2 backends are used, and the
+# advisory states that x25519 multiplication is unaffected. curve25519-dalek
+# 5.0.0 is the latest published version; remove this ignore when a fixed release
+# is available.
+ignore = [
+  { id = "RUSTSEC-2026-0620", reason = "AVX-512 backend is not built; no fixed release exists yet." },
+]
 
 [licenses]
 version = 2
