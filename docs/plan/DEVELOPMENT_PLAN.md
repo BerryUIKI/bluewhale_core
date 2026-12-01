@@ -188,6 +188,7 @@ Exit recorded in [PHASE2_EXIT.md](PHASE2_EXIT.md) on 2026-11-26.
    - Implemented on 2026-12-01 in `bluewhale_clients`; evidence in its `docs/verification.md`. Covers email magic-link sign-in, the device identity, first-device ledger registration, queueing of every local change, manual and on-launch sync, conflicts, and device revocation with key rotation. New-device enrollment waits on a key-envelope read endpoint that protocol v1 does not define.
 8. **P3.8 Packaging and validation**
    - MSI/NSIS, signed installer, E2E flows, 10k performance, screen-reader and IME checks.
+   - Implemented on 2026-12-01 in `bluewhale_clients`; evidence in its `docs/verification.md`. The MSI and NSIS installers are unsigned because no code-signing certificate exists, and the upgrade path stays untested until the first release version. An end-to-end suite runs the offline flows over the WebView2 DevTools protocol with axe scans, a 10,000-entry ledger was measured, and Chinese composition input was exercised through CDP; a human screen-reader and IME pass remains to be recorded.
 
 ### Exit criteria
 
