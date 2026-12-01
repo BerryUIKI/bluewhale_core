@@ -182,6 +182,7 @@ Exit recorded in [PHASE2_EXIT.md](PHASE2_EXIT.md) on 2026-11-26.
 6. **P3.6 Settings and localization**
    - Language, reporting currency, manual rates, ledger profile, sync settings.
    - English and Simplified Chinese; keyboard shortcuts; full accessibility pass.
+   - Implemented on 2026-12-01 in `bluewhale_clients`; evidence in its `docs/verification.md`. Language and appearance stay device preferences, the four core use cases it needs already exist at the client pin, and sync settings move to P3.7 because no client sync exists yet.
 7. **P3.7 Sync UI**
    - Sync status, manual sync, device management, conflict review queue.
 8. **P3.8 Packaging and validation**
