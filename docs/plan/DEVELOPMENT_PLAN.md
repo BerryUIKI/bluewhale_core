@@ -185,6 +185,7 @@ Exit recorded in [PHASE2_EXIT.md](PHASE2_EXIT.md) on 2026-11-26.
    - Implemented on 2026-12-01 in `bluewhale_clients`; evidence in its `docs/verification.md`. Language and appearance stay device preferences, the four core use cases it needs already exist at the client pin, and sync settings move to P3.7 because no client sync exists yet.
 7. **P3.7 Sync UI**
    - Sync status, manual sync, device management, conflict review queue.
+   - Implemented on 2026-12-01 in `bluewhale_clients`; evidence in its `docs/verification.md`. Covers email magic-link sign-in, the device identity, first-device ledger registration, queueing of every local change, manual and on-launch sync, conflicts, and device revocation with key rotation. New-device enrollment waits on a key-envelope read endpoint that protocol v1 does not define.
 8. **P3.8 Packaging and validation**
    - MSI/NSIS, signed installer, E2E flows, 10k performance, screen-reader and IME checks.
 
