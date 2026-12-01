@@ -220,6 +220,20 @@ every push and pull request and covers advisories, licenses, bans, and sources.
 A local `gitleaks git` run over the full history of this repository and of the
 server repository found no leaks (57 and 8 commits).
 
+### Advisory triage RUSTSEC-2026-0620 (2026-12-01)
+
+The scheduled `Security audit` workflow queries the current advisory database, so
+its run 46432888387 on 2026-11-30 failed on a newly published advisory,
+RUSTSEC-2026-0620: a scalar-multiplication bug in `curve25519-dalek`'s AVX-512
+backend that covers every version from 1.1.0 to 5.0.0. The workspace builds the
+default serial and AVX2 backends and never sets `target_feature=+avx512ifma`, so
+the vulnerable backend is not compiled; the advisory states that x25519
+multiplication is unaffected. Version 5.0.0 is the latest published release, so
+there is nothing to upgrade to yet. `deny.toml` records the advisory as an
+ignore with that reason, and a rerun of the same workflow on commit `857f618`
+(run 46566592215, 2026-12-01) passed. The ignore is removed when a fixed
+`curve25519-dalek` release is available.
+
 ## 9. Conclusion
 
 No high-severity issue was identified in the reviewed code. Three defense-in-
