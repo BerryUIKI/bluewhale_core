@@ -22,6 +22,12 @@
       "sha256": "093d86bb1c0277131dd26a2b9c954dbdafe9a983b527037010ed660669bb2a1b"
     },
     {
+      "file": "invalid/ledger-keys-unknown-field.json",
+      "document": "ledgerKeys",
+      "valid": false,
+      "sha256": "4e156d27ebf615fde9d9ca27e6243e2bed54b1cf142012c995431188c54532a6"
+    },
+    {
       "file": "invalid/ledger-registration-empty-envelopes.json",
       "document": "ledgerRegistrationRequest",
       "valid": false,
@@ -128,6 +134,12 @@
       "document": "ledgerKeyUpdateRequest",
       "valid": true,
       "sha256": "937f41da8e99bdb31c41717c54901376e8c0f48e6b66a823cad285a4e5e9eb50"
+    },
+    {
+      "file": "valid/ledger-keys.json",
+      "document": "ledgerKeys",
+      "valid": true,
+      "sha256": "ae18a88a595e0abef293875eaf1efe3e00c150b4b277ef02bd725b468ae6d8b7"
     },
     {
       "file": "valid/ledger-list.json",

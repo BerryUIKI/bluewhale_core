@@ -465,6 +465,19 @@
         }
       }
     },
+    "ledgerKeys": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ledger_id", "envelopes"],
+      "properties": {
+        "ledger_id": { "$ref": "#/$defs/uuidV7" },
+        "envelopes": {
+          "type": "array",
+          "description": "The envelopes wrapped for the requesting device, one per key version. Empty until an authorized device enrolls this device.",
+          "items": { "$ref": "#/$defs/keyEnvelope" }
+        }
+      }
+    },
     "pushRequest": {
       "type": "object",
       "additionalProperties": false,

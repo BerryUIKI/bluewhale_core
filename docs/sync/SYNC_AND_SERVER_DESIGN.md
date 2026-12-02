@@ -23,6 +23,8 @@ Revision note (2026-11-25, P2.3): the client sync engine is implemented in `core
 
 Revision note (2026-11-26, P2.5): the integration suite in `core-sync/tests/integration.rs` runs two simulated clients with a seeded, deterministic operation script over an in-memory server that mirrors the Go server's log behavior: envelope validation, one sequence per accepted operation, deduplication by operation identifier and idempotency key, ordered pull pages, and cursor acknowledgement. The observed results are recorded in `docs/quality/VERIFICATION.md`: both clients converge on the same export and on every entity revision; concurrent edits and a delete racing an edit leave the losing local version in a conflict record rather than silently overwriting it, and both resolution choices converge; a fresh device restored from an encrypted snapshot catches up through the normal pull path; and every push and pull document exchanged in the suite validates against `contracts/sync/v1/sync.schema.json`. The contract directory remains unchanged from P2.1; at P2.5 its 39 files were byte-identical to the copy the server pins, so both implementations run the same 36 conformance fixtures.
 
+Revision note (2026-12-02, P4.4): `GET /v1/ledgers/{ledger_id}/keys` returns the key envelopes addressed to the requesting device, one per key version, and an empty list when the account's device is not authorized for the ledger yet. During a sync, the client that holds the ledger wraps the current ledger data key for every active account device and replaces the envelope set, which authorizes a device that registered after the ledger. A newly authorized device restores by replaying the retained operations from sequence 0 into an empty ledger; downloading and restoring an encrypted snapshot remains the planned optimization and is not implemented in the clients yet.
+
 ## 1. Goals and non-goals
 
 Goals:
@@ -144,6 +146,7 @@ Base path: `/v1`. JSON over TLS 1.3. Errors use `{ "code", "message", "retryable
 - `POST /v1/ledgers` `{ ledger_id, key_envelopes }` -> register a client-generated ledger ID and its initial key envelopes.
 - `GET /v1/ledgers` -> ledger IDs, key versions, latest sequence; no display names or financial data.
 - `PUT /v1/ledgers/{ledger_id}/keys` -> replace or append device key envelopes after enrollment or rotation.
+- `GET /v1/ledgers/{ledger_id}/keys` -> the requesting device's key envelopes, one per key version; an empty list until an authorized device enrolls it.
 
 ### Sync
 
@@ -201,7 +204,7 @@ Concurrent creation of the same logical entity on two devices produces two UUIDs
 
 ## 9. Device lifecycle
 
-- **Enrollment:** a new device authenticates and registers its public keys. An existing unlocked device or the recovery key wraps the required LDKs to the new device, and the client uploads the new key envelopes.
+- **Enrollment:** a new device authenticates, registers its public keys, and asks `GET /v1/ledgers/{ledger_id}/keys` for its envelopes; the list stays empty until an existing unlocked device authorizes it. The existing device notices the new active account device on its next sync, wraps the current LDK for every active device, and replaces the envelope set with `PUT /v1/ledgers/{ledger_id}/keys`. The new device then unwraps its envelope, replays the retained operations into an empty ledger, and pulls normally from there.
 - **Revocation:** the server marks the device revoked and rejects its tokens and operations. The ledger rotates to a new LDK version, wraps it for remaining devices, and uses it for future operations. Historical operations remain decryptable by the revoked device because it held the old LDK; this limitation is documented and cannot be fully remedied without re-encrypting all history.
 - **Lost device:** revoke it, then enroll a replacement with the recovery key or another unlocked device.
 - **Device limit:** a configurable maximum (initial proposal: 10) and rate-limited enrollment reduce abuse.

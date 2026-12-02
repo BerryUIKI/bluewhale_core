@@ -181,6 +181,17 @@ pub struct LedgerKeyUpdateRequest {
     pub envelopes: Vec<KeyEnvelope>,
 }
 
+/// The key envelopes addressed to the requesting device.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct LedgerKeys {
+    /// The ledger identity.
+    pub ledger_id: Uuid,
+    /// The envelopes wrapped for the requesting device, one per key version.
+    /// Empty until an authorized device enrolls this device.
+    pub envelopes: Vec<KeyEnvelope>,
+}
+
 /// A batch push request.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]

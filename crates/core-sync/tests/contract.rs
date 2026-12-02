@@ -11,9 +11,9 @@ use std::path::{Path, PathBuf};
 
 use core_sync::{
     AckRequest, ApiError, AuthSession, Device, DeviceList, DeviceRegistrationRequest,
-    LedgerKeyUpdateRequest, LedgerList, LedgerRegistrationRequest, LedgerSummary, MagicLinkRequest,
-    OperationEnvelope, PROTOCOL_VERSION, PullResponse, PushRequest, PushResponse, RefreshRequest,
-    Snapshot, SnapshotUploadRequest, SnapshotUploadResponse, VerifyRequest,
+    LedgerKeyUpdateRequest, LedgerKeys, LedgerList, LedgerRegistrationRequest, LedgerSummary,
+    MagicLinkRequest, OperationEnvelope, PROTOCOL_VERSION, PullResponse, PushRequest, PushResponse,
+    RefreshRequest, Snapshot, SnapshotUploadRequest, SnapshotUploadResponse, VerifyRequest,
 };
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -22,7 +22,7 @@ use sha2::{Digest, Sha256};
 
 const CONTRACT_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../contracts/sync/v1");
 
-const REQUIRED_DOCUMENTS: [&str; 20] = [
+const REQUIRED_DOCUMENTS: [&str; 21] = [
     "operationEnvelope",
     "pushRequest",
     "pushResponse",
@@ -40,6 +40,7 @@ const REQUIRED_DOCUMENTS: [&str; 20] = [
     "ledgerSummary",
     "ledgerList",
     "ledgerKeyUpdateRequest",
+    "ledgerKeys",
     "snapshotUploadRequest",
     "snapshotUploadResponse",
     "snapshot",
@@ -136,6 +137,7 @@ fn round_trip(document: &str, value: &Value, file: &str) {
         "ledgerKeyUpdateRequest" => {
             assert_round_trip::<LedgerKeyUpdateRequest>(value, file);
         }
+        "ledgerKeys" => assert_round_trip::<LedgerKeys>(value, file),
         "snapshotUploadRequest" => assert_round_trip::<SnapshotUploadRequest>(value, file),
         "snapshotUploadResponse" => assert_round_trip::<SnapshotUploadResponse>(value, file),
         "snapshot" => assert_round_trip::<Snapshot>(value, file),
