@@ -216,6 +216,7 @@ Exit recorded in [PHASE2_EXIT.md](PHASE2_EXIT.md) on 2026-11-26.
    - Implemented on 2026-12-01 in `bluewhale_clients`; evidence in its `docs/verification.md`. The shared offline flows pass on the API 36 x86_64 emulator at phone width, including axe scans; the ledger reopens with its data after the process is killed. Background sync, export, notifications, and the app lock were added in P4.2; multi-device conflict validation, the app lock's edge cases, TalkBack, 10k performance, signed AABs, and other devices remain in P4.4 and P4.5.
 4. **P4.4 Sync and app lock**
    - Sync status, conflict queue, optional biometric lock, process-death recovery.
+   - Implemented on 2026-12-03: the sync contract gains `GET /v1/ledgers/{ledger_id}/keys` (`e86fa7a`) so a device can read the envelopes wrapped for it; the server serves it and keeps its contract copy pinned. In `bluewhale_clients` the app lock follows the Android activity lifecycle, closes the ledger when the app leaves the foreground, honours a configurable grace period, and starts closed after process death; the sync screen refreshes when the app resumes; and a new device restores a ledger by reading its key envelope and replaying the server's retained operation log from the first sequence. Snapshots remain a future optimization (design §8); evidence is in the clients `docs/verification.md`.
 5. **P4.5 Validation**
    - TalkBack, localization, 10k performance, signed AAB, device matrix.
 
